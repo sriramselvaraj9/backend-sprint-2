@@ -14,19 +14,24 @@ jobs:
     name: Run Backend Tests
     runs-on: ubuntu-latest
 
+    # Application configuration and dummy credentials for CI tests
     env:
       ACCESS_TOKEN_EXPIRE_MINUTES: "30"
       REFRESH_TOKEN_EXPIRE_DAYS: "7"
       ALLOWED_CORS_ORIGINS: "http://localhost:3000"
       API_VERSION: "v1"
+
       DATABASE_SECRET_NAME: day4/film-review/database
       JWT_SECRET_NAME: day4/film-review/jwt
       S3_DEFAULT_PREFIX: film-assets
+
+      # Dummy credentials for the local Floci service
       AWS_ACCESS_KEY_ID: test
       AWS_SECRET_ACCESS_KEY: test
       AWS_DEFAULT_REGION: us-east-1
       SQS_ENDPOINT_URL: http://localhost:4566
 
+    # Supporting service container for integration tests
     services:
       floci:
         image: floci/floci:latest
@@ -42,27 +47,34 @@ jobs:
           --health-timeout 5s
           --health-retries 10
 
+    # Execute shell commands from the backend directory
     defaults:
       run:
         working-directory: backend
 
     steps:
+      # Download repository code into the GitHub Actions runner
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4 #actions/checkout@v4 downloads the repository code into the runner's workspace
 
+      # Install Python 3.13
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
+      # Install the uv package manager
       - name: Install uv
         uses: astral-sh/setup-uv@v6
 
+      # Install dependencies using the existing lockfile
       - name: Install dependencies
         run: uv sync --locked --all-groups
 
+      # Execute unit tests
       - name: Run unit tests
         run: uv run --locked pytest -m unit
 
+      # Execute integration tests
       - name: Run integration tests
         run: uv run --locked pytest -m integration
