@@ -19,6 +19,9 @@ jobs:
       REFRESH_TOKEN_EXPIRE_DAYS: "7"
       ALLOWED_CORS_ORIGINS: "http://localhost:3000"
       API_VERSION: "v1"
+      DATABASE_SECRET_NAME: day4/film-review/database
+      JWT_SECRET_NAME: day4/film-review/jwt
+      S3_DEFAULT_PREFIX: film-assets
       AWS_ACCESS_KEY_ID: test
       AWS_SECRET_ACCESS_KEY: test
       AWS_DEFAULT_REGION: us-east-1
