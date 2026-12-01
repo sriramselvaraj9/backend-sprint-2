@@ -1,0 +1,40 @@
+
+name: Backend CI
+
+on:
+  push:
+    branches:
+      - sprint2-projects
+  pull_request:
+    branches:
+      - sprint2-projects
+
+jobs:
+  test:
+    name: Run Backend Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Run unit tests
+        run: uv run --locked pytest -m unit
+
+      - name: Run integration tests
+        run: uv run --locked pytest -m integration
