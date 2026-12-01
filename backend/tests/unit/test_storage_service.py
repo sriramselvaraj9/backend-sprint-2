@@ -479,3 +479,5 @@ class TestStorageAsyncIntegration:
 
         reassembled = b"".join(chunks_read)
         assert reassembled == content
+def test_ci_failure_demo():
+    assert 10 == 20
